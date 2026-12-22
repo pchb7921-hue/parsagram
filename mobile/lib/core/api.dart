@@ -2,7 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
-const apiUrl = String.fromEnvironment('API_URL', defaultValue: 'http://10.0.2.2:8000');
+const apiUrl = String.fromEnvironment('API_URL', defaultValue: 'https://parsagram.onrender.com');
 
 class Api {
   Api(this.onExpired) {
