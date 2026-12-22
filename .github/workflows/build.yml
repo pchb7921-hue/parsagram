@@ -1,0 +1,28 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults: {run: {working-directory: backend}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - run: pytest
+  android:
+    runs-on: windows-latest
+    defaults: {run: {working-directory: mobile, shell: pwsh}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: "17"}
+      - uses: subosito/flutter-action@v2
+        with: {channel: stable}
+      - run: ./setup_android.ps1
+      - run: flutter pub get
+      - run: flutter analyze --no-fatal-infos
+      - run: flutter test
+      - run: flutter build apk --debug
+      - uses: actions/upload-artifact@v4
+        with: {name: parsagram-debug-apk, path: mobile/build/app/outputs/flutter-apk/app-debug.apk}
