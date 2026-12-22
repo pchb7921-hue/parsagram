@@ -11,7 +11,7 @@ jobs:
       - run: pip install -r requirements.txt
       - run: pytest
   android:
-    runs-on: windows-latest
+    runs-on: ubuntu-latest
     defaults: {run: {working-directory: mobile, shell: pwsh}}
     steps:
       - uses: actions/checkout@v4
